@@ -1,0 +1,497 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix csvw: <http://www.w3.org/ns/csvw#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcatap: <http://data.europa.eu/r5r/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix dpv: <https://w3id.org/dpv#> .
+@prefix dqv: <http://www.w3.org/ns/dqv#> .
+@prefix edam: <http://edamontology.org/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix healthdcatap: <http://healthdataportal.eu/ns/health#> .
+@prefix hri: <https://w3id.org/health-ri/metadata-vocabulary#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dct:ProvenanceStatement a sh:NodeShape ;
+    rdfs:comment "STUB. Statement about lineage. To be defined." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass dct:ProvenanceStatement .
+
+spdx:Checksum a sh:NodeShape ;
+    rdfs:comment "STUB. Checksum algorithm and value. To be defined." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass spdx:Checksum .
+
+vcard:Kind a sh:NodeShape ;
+    rdfs:comment "STUB. Contact information following vCard. To be defined." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass vcard:Kind .
+
+adms:Identifier a sh:NodeShape ;
+    rdfs:comment "STUB. Secondary identifier (adms:Identifier). To be defined." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass adms:Identifier .
+
+csvw:TableGroup a sh:NodeShape ;
+    rdfs:comment "STUB. CSVW table group describing variables. To be defined." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass csvw:TableGroup .
+
+dcat:DataService a sh:NodeShape ;
+    rdfs:comment "STUB. A service providing access to datasets. To be defined." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass dcat:DataService .
+
+dcat:DatasetSeries a sh:NodeShape ;
+    rdfs:comment "STUB. A collection of datasets sharing characteristics. To be defined." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass dcat:DatasetSeries .
+
+dcat:Relationship a sh:NodeShape ;
+    rdfs:comment "STUB. Relationship to another resource. To be defined." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass dcat:Relationship .
+
+dqv:QualityCertificate a sh:NodeShape ;
+    rdfs:comment "STUB. Quality certificate. To be defined." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass dqv:QualityCertificate .
+
+prov:Activity a sh:NodeShape ;
+    rdfs:comment "STUB. Activity that generated an entity. To be defined." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass prov:Activity .
+
+prov:Attribution a sh:NodeShape ;
+    rdfs:comment "STUB. Ascribing of an entity to an agent. To be defined." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass prov:Attribution .
+
+dcat:Dataset a sh:NodeShape ;
+    rdfs:comment "A conceptual entity that represents the information published." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:class prov:Activity ;
+            sh:description "The activity that generated the dataset." ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 54 ;
+            sh:path prov:wasGeneratedBy ],
+        [ sh:class dcat:Distribution ;
+            sh:description "A sample distribution of the dataset." ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 43 ;
+            sh:path adms:sample ],
+        [ sh:description "A description of changes between this version and the previous version." ;
+            sh:nodeKind sh:Literal ;
+            sh:order 53 ;
+            sh:path adms:versionNotes ],
+        [ sh:class vcard:Kind ;
+            sh:description "Relevant contact information for the catalogued resource." ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 8 ;
+            sh:path dcat:contactPoint ],
+        [ sh:description "Spatial characteristics of the resource." ;
+            sh:nodeKind sh:IRI ;
+            sh:order 15 ;
+            sh:path dct:spatial ],
+        [ sh:description "Types of personal data (DPV) collected in the dataset." ;
+            sh:nodeKind sh:IRI ;
+            sh:order 33 ;
+            sh:path dpv:hasPersonalData ],
+        [ sh:description "An account of the resource." ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 10 ;
+            sh:path dct:description ],
+        [ sh:description "A main category of the resource. A resource can have multiple themes." ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:order 48 ;
+            sh:path dcat:theme ],
+        [ sh:description "A language of the resource." ;
+            sh:nodeKind sh:IRI ;
+            sh:order 24 ;
+            sh:path dct:language ],
+        [ sh:datatype xsd:duration ;
+            sh:description "Minimum time period resolvable in the dataset." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 47 ;
+            sh:path dcat:temporalResolution ],
+        [ sh:description "Legal basis (DPV) for the initial collection and processing of personal data." ;
+            sh:nodeKind sh:IRI ;
+            sh:order 25 ;
+            sh:path dpv:hasLegalBasis ],
+        [ sh:description "A related resource that references, cites, or points to the described resource." ;
+            sh:nodeKind sh:IRI ;
+            sh:order 21 ;
+            sh:path dct:isReferencedBy ],
+        [ sh:description "Purpose (DPV) associated with the dataset." ;
+            sh:nodeKind sh:IRI ;
+            sh:order 37 ;
+            sh:path dpv:hasPurpose ],
+        [ sh:description "An unambiguous reference to the resource within a given context." ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 19 ;
+            sh:path dct:identifier ],
+        [ sh:description "SNOMED CT, ICD-10, ICD-11 or ORPHAcode concept for a condition the dataset concerns." ;
+            sh:nodeKind sh:IRI ;
+            sh:order 17 ;
+            sh:path hri:healthConditionOfInterest ],
+        [ sh:class dct:ProvenanceStatement ;
+            sh:description "A statement about the lineage of a Dataset." ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 35 ;
+            sh:path dct:provenance ],
+        [ sh:description "The frequency with which items are added to the dataset." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:order 14 ;
+            sh:path dct:accrualPeriodicity ],
+        [ sh:class prov:Attribution ;
+            sh:description "Attribution of the dataset to an agent in a given role." ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 38 ;
+            sh:path prov:qualifiedAttribution ],
+        [ sh:datatype xsd:dateTime ;
+            sh:description "Date on which the resource was changed." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 29 ;
+            sh:path dct:modified ],
+        [ sh:description "Free-text definition of the population within the dataset." ;
+            sh:nodeKind sh:Literal ;
+            sh:order 34 ;
+            sh:path healthdcatap:populationCoverage ],
+        [ sh:class dct:PeriodOfTime ;
+            sh:description "A temporal period during which the resource is available for secondary use." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 42 ;
+            sh:path healthdcatap:retentionPeriod ],
+        [ sh:datatype xsd:nonNegativeInteger ;
+            sh:description "Approximate minimum age of the population within the dataset." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 27 ;
+            sh:path healthdcatap:minTypicalAge ],
+        [ sh:description "A web page that provides access to the Dataset, its Distributions and/or additional information." ;
+            sh:nodeKind sh:IRI ;
+            sh:order 23 ;
+            sh:path dcat:landingPage ],
+        [ sh:description "The legislation that is applicable to this resource." ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:order 4 ;
+            sh:path dcatap:applicableLegislation ],
+        [ sh:class dcat:Relationship ;
+            sh:description "Link to a description of a relationship with another resource." ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 39 ;
+            sh:path dcat:qualifiedRelation ],
+        [ sh:class foaf:Agent ;
+            sh:description "An entity responsible for making the resource." ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 9 ;
+            sh:path dct:creator ],
+        [ sh:class dct:PeriodOfTime ;
+            sh:description "Temporal characteristics of the resource." ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 46 ;
+            sh:path dct:temporal ],
+        [ sh:class adms:Identifier ;
+            sh:description "Links a resource to an adms:Identifier." ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 32 ;
+            sh:path adms:identifier ],
+        [ sh:description "Information about who can access the resource or an indication of its security status." ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:order 0 ;
+            sh:path dct:accessRights ],
+        [ sh:description "An established standard to which the described resource conforms." ;
+            sh:nodeKind sh:IRI ;
+            sh:order 7 ;
+            sh:path dct:conformsTo ],
+        [ sh:class dcat:Distribution ;
+            sh:description "An available Distribution for the Dataset." ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 11 ;
+            sh:path dcat:distribution ],
+        [ sh:description "A category of the Dataset or tag describing the Dataset." ;
+            sh:nodeKind sh:IRI ;
+            sh:order 18 ;
+            sh:path healthdcatap:healthTheme ],
+        [ sh:description "Anatomical structure (SNOMED CT) covered by the dataset as a whole." ;
+            sh:nodeKind sh:IRI ;
+            sh:order 3 ;
+            sh:path hri:anatomicalLocationCovered ],
+        [ sh:description "A page or document about this thing." ;
+            sh:nodeKind sh:IRI ;
+            sh:order 12 ;
+            sh:path foaf:page ],
+        [ sh:description "The data domain(s) present in the Dataset." ;
+            sh:nodeKind sh:IRI ;
+            sh:order 13 ;
+            sh:path edam:has_topic ],
+        [ sh:class csvw:TableGroup ;
+            sh:description "Links the Dataset to a CSVW TableGroup describing its variables." ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 51 ;
+            sh:path healthdcatap:hasVariables ],
+        [ sh:description "A name given to the resource." ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 49 ;
+            sh:path dct:title ],
+        [ sh:class dcat:Distribution ;
+            sh:description "An analytics distribution of the dataset." ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 2 ;
+            sh:path healthdcatap:analytics ],
+        [ sh:datatype xsd:dateTime ;
+            sh:description "Date of formal issuance of the resource." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 41 ;
+            sh:path dct:issued ],
+        [ sh:description "An alternative name for the dataset." ;
+            sh:nodeKind sh:Literal ;
+            sh:order 1 ;
+            sh:path dct:alternative ],
+        [ sh:class dcat:Dataset ;
+            sh:description "A more specific, versioned dataset of this dataset." ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 16 ;
+            sh:path dcat:hasVersion ],
+        [ sh:datatype xsd:nonNegativeInteger ;
+            sh:description "Size of the dataset in terms of the number of records." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 30 ;
+            sh:path healthdcatap:numberOfRecords ],
+        [ sh:datatype xsd:nonNegativeInteger ;
+            sh:description "Approximate maximum age of the population within the dataset." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 26 ;
+            sh:path healthdcatap:maxTypicalAge ],
+        [ sh:class dcat:DatasetSeries ;
+            sh:description "A dataset series of which the dataset is part." ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 20 ;
+            sh:path dcat:inSeries ],
+        [ sh:description "A technique, method or technology used in a Dataset." ;
+            sh:nodeKind sh:IRI ;
+            sh:order 28 ;
+            sh:path <http://schema.org/measurementTechnique> ],
+        [ sh:class dqv:QualityCertificate ;
+            sh:description "Refers to a quality annotation (quality certificate)." ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 40 ;
+            sh:path dqv:hasQualityAnnotation ],
+        [ sh:class dcat:Dataset ;
+            sh:description "A related dataset from which the described dataset is derived." ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 44 ;
+            sh:path dct:source ],
+        [ sh:description "The nature or genre of the resource." ;
+            sh:nodeKind sh:IRI ;
+            sh:order 50 ;
+            sh:path dct:type ],
+        [ sh:description "The status of the Asset in the context of a particular workflow process." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:order 45 ;
+            sh:path adms:status ],
+        [ sh:description "Health classifications and their codes associated with the dataset." ;
+            sh:nodeKind sh:IRI ;
+            sh:order 5 ;
+            sh:path healthdcatap:hasCodeValues ],
+        [ sh:description "The version indicator (name or identifier) of a resource." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 52 ;
+            sh:path dcat:version ],
+        [ sh:description "Coding systems in use (e.g. ICD-10-CM, SNOMED CT)." ;
+            sh:nodeKind sh:IRI ;
+            sh:order 6 ;
+            sh:path healthdcatap:hasCodingSystem ],
+        [ sh:description "A keyword or tag describing the resource." ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 22 ;
+            sh:path dcat:keyword ],
+        [ sh:class foaf:Agent ;
+            sh:description "An entity responsible for making the resource available." ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 36 ;
+            sh:path dct:publisher ],
+        [ sh:datatype xsd:nonNegativeInteger ;
+            sh:description "Number of records for unique individuals." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 31 ;
+            sh:path healthdcatap:numberOfUniqueIndividuals ] ;
+    sh:targetClass dcat:Dataset .
+
+foaf:Agent a sh:NodeShape ;
+    rdfs:comment "STUB. Person or organisation (foaf:Agent). To be defined." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass foaf:Agent .
+
+dct:PeriodOfTime a sh:NodeShape ;
+    rdfs:comment "STUB. Period of time with start and/or end. To be defined." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:targetClass dct:PeriodOfTime .
+
+dcat:Distribution a sh:NodeShape ;
+    rdfs:comment "A physical embodiment of the Dataset in a particular format." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [ sh:description "The package format of the distribution (IANA media type)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:order 16 ;
+            sh:path dcat:packageFormat ],
+        [ sh:description "A legal document giving official permission to do something with the resource." ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:order 12 ;
+            sh:path dct:license ],
+        [ sh:description "An established standard to which the described resource conforms." ;
+            sh:nodeKind sh:IRI ;
+            sh:order 13 ;
+            sh:path dct:conformsTo ],
+        [ sh:datatype xsd:dateTime ;
+            sh:description "Date of formal issuance of the resource." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 17 ;
+            sh:path dct:issued ],
+        [ sh:description "A language of the resource." ;
+            sh:nodeKind sh:IRI ;
+            sh:order 11 ;
+            sh:path dct:language ],
+        [ sh:description "How long it is planned to keep the Distribution available." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:order 3 ;
+            sh:path dcatap:availability ],
+        [ sh:description "A page or document about this thing." ;
+            sh:nodeKind sh:IRI ;
+            sh:order 8 ;
+            sh:path foaf:page ],
+        [ sh:datatype xsd:duration ;
+            sh:description "Minimum time period resolvable in the dataset." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 21 ;
+            sh:path dcat:temporalResolution ],
+        [ sh:description "The legislation that is applicable to this resource." ;
+            sh:nodeKind sh:IRI ;
+            sh:order 2 ;
+            sh:path dcatap:applicableLegislation ],
+        [ sh:class spdx:Checksum ;
+            sh:description "Mechanism to verify that the contents of a file have not changed." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 5 ;
+            sh:path spdx:checksum ],
+        [ sh:class dcat:DataService ;
+            sh:description "A data service that gives access to the distribution of the dataset." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 0 ;
+            sh:path dcat:accessService ],
+        [ sh:class dct:PeriodOfTime ;
+            sh:description "A temporal period during which the resource is available for secondary use." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:BlankNodeOrIRI ;
+            sh:order 18 ;
+            sh:path healthdcatap:retentionPeriod ],
+        [ sh:datatype xsd:nonNegativeInteger ;
+            sh:description "The size of a distribution in bytes." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 4 ;
+            sh:path dcat:byteSize ],
+        [ sh:description "The status of the Asset in the context of a particular workflow process." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:order 20 ;
+            sh:path adms:status ],
+        [ sh:description "The URL of the downloadable file in a given format." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:order 9 ;
+            sh:path dcat:downloadURL ],
+        [ sh:description "The media type of the distribution as defined by IANA." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:order 14 ;
+            sh:path dcat:mediaType ],
+        [ sh:description "An account of the resource." ;
+            sh:nodeKind sh:Literal ;
+            sh:order 7 ;
+            sh:path dct:description ],
+        [ sh:description "The file format, physical medium, or dimensions of the resource." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:order 10 ;
+            sh:path dct:format ],
+        [ sh:description "The compression format of the distribution (IANA media type)." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:order 6 ;
+            sh:path dcat:compressFormat ],
+        [ sh:description "A name given to the resource." ;
+            sh:nodeKind sh:Literal ;
+            sh:order 22 ;
+            sh:path dct:title ],
+        [ sh:description "Information about rights held in and over the resource." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:order 19 ;
+            sh:path dct:rights ],
+        [ sh:datatype xsd:dateTime ;
+            sh:description "Date on which the resource was changed." ;
+            sh:maxCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:order 15 ;
+            sh:path dct:modified ],
+        [ sh:description "A URL of the resource that gives access to a distribution of the dataset." ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:order 1 ;
+            sh:path dcat:accessURL ] ;
+    sh:targetClass dcat:Distribution .
+

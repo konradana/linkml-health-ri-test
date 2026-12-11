@@ -1,0 +1,13 @@
+identifier: https://doi.org/10.34894/ZLOYOJ
+title: [Healthy Brain Study - Physiological Data]
+description: [Collection of physiological data of study participants.]
+keyword: [Heart rate, Stress]
+access_rights: http://publications.europa.eu/resource/authority/access-right/NON_PUBLIC
+applicable_legislation: [http://data.europa.eu/eli/reg/2025/327/oj]
+theme: [http://publications.europa.eu/resource/authority/data-theme/HEAL]
+contact_point: {}
+creator: [{}]
+publisher: {}
+distribution:
+  - access_url: https://example.org/access-request
+    license: https://example.org/licence/not-open

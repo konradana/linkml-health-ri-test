@@ -1,0 +1,528 @@
+id: https://github.com/konradana/linkml-health-ri-test
+name: health_ri_test
+title: Health-RI core metadata schema (LinkML test, v2.1.0)
+description: >-
+  Test migration of the Health-RI metadata model (Dataset and Distribution)
+  from the Excel/SHACL source to LinkML.
+license: CC-BY-4.0
+version: 0.0.1
+
+prefixes:
+  linkml: https://w3id.org/linkml/
+  adms: http://www.w3.org/ns/adms#
+  csvw: http://www.w3.org/ns/csvw#
+  dcat: http://www.w3.org/ns/dcat#
+  dcatap: http://data.europa.eu/r5r/
+  dct: http://purl.org/dc/terms/
+  dpv: https://w3id.org/dpv#
+  pd: https://w3id.org/dpv/pd#
+  dqv: http://www.w3.org/ns/dqv#
+  edam: http://edamontology.org/
+  eli: http://data.europa.eu/eli/ontology#
+  foaf: http://xmlns.com/foaf/0.1/
+  hri: https://w3id.org/health-ri/metadata-vocabulary#
+  oa: http://www.w3.org/ns/oa#
+  owl: http://www.w3.org/2002/07/owl#
+  prov: http://www.w3.org/ns/prov#
+  rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
+  rdfs: http://www.w3.org/2000/01/rdf-schema#
+  schema: https://schema.org/
+  skos: http://www.w3.org/2004/02/skos/core#
+  spdx: http://spdx.org/rdf/terms#
+  time: http://www.w3.org/2006/time#
+  vcard: http://www.w3.org/2006/vcard/ns#
+  xsd: http://www.w3.org/2001/XMLSchema#
+  healthdcatap: http://healthdataportal.eu/ns/health#
+
+default_prefix: hri
+default_range: literal
+
+imports:
+  - linkml:types
+
+# ---------------------------------------------------------------------------
+# Custom types (not in linkml:types)
+# ---------------------------------------------------------------------------
+types:
+  literal:
+    description: Any RDF literal (rdfs:Literal), with or without language tag.
+    uri: rdfs:Literal
+    base: str
+  nonnegative_integer:
+    description: A non-negative integer (xsd:nonNegativeInteger).
+    uri: xsd:nonNegativeInteger
+    base: int
+  duration:
+    description: A duration in ISO 8601 format (xsd:duration), e.g. P1D.
+    uri: xsd:duration
+    base: str
+
+# ---------------------------------------------------------------------------
+# Classes
+# ---------------------------------------------------------------------------
+classes:
+
+  Dataset:
+    description: >-
+      A conceptual entity that represents the information published.
+    class_uri: dcat:Dataset
+    slots:
+      - access_rights
+      - alternative
+      - analytics
+      - anatomical_location_covered
+      - applicable_legislation
+      - code_values
+      - coding_system
+      - conforms_to
+      - contact_point
+      - creator
+      - description
+      - distribution
+      - documentation
+      - domain_of_the_data
+      - frequency
+      - geographical_coverage
+      - has_version
+      - health_condition_of_interest
+      - health_theme
+      - identifier
+      - in_series
+      - is_referenced_by
+      - keyword
+      - landing_page
+      - language
+      - legal_basis
+      - maximum_typical_age
+      - minimum_typical_age
+      - measurement_technique
+      - modification_date
+      - number_of_records
+      - number_of_unique_individuals
+      - other_identifier
+      - personal_data
+      - population_coverage
+      - provenance
+      - publisher
+      - purpose
+      - qualified_attribution
+      - qualified_relation
+      - quality_annotation
+      - release_date
+      - retention_period
+      - sample
+      - source
+      - status
+      - temporal_coverage
+      - temporal_resolution
+      - theme
+      - title
+      - dataset_type
+      - variables
+      - version
+      - version_notes
+      - was_generated_by
+    slot_usage:
+      title:
+        required: true
+      description:
+        required: true
+      applicable_legislation:
+        required: true
+
+  Distribution:
+    description: >-
+      A physical embodiment of the Dataset in a particular format.
+    class_uri: dcat:Distribution
+    slots:
+      - access_service
+      - access_url
+      - applicable_legislation
+      - availability
+      - byte_size
+      - checksum
+      - compression_format
+      - description
+      - documentation
+      - download_url
+      - format
+      - language
+      - license
+      - conforms_to
+      - media_type
+      - modification_date
+      - packaging_format
+      - release_date
+      - retention_period
+      - rights
+      - status
+      - temporal_resolution
+      - title
+    slot_usage:
+      conforms_to:
+        comments:
+          - Labelled "linked schemas" in the Distribution class.
+      license:
+        required: true
+      access_url:
+        required: true
+
+  # ---- Stub classes: ranges of Dataset/Distribution properties. ----
+  # ---- To be fully defined in later migration steps.            ----
+  Agent:
+    description: STUB. Person or organisation (foaf:Agent). To be defined.
+    class_uri: foaf:Agent
+  Kind:
+    description: STUB. Contact information following vCard. To be defined.
+    class_uri: vcard:Kind
+  DatasetSeries:
+    description: STUB. A collection of datasets sharing characteristics. To be defined.
+    class_uri: dcat:DatasetSeries
+  DataService:
+    description: STUB. A service providing access to datasets. To be defined.
+    class_uri: dcat:DataService
+  Attribution:
+    description: STUB. Ascribing of an entity to an agent. To be defined.
+    class_uri: prov:Attribution
+  Relationship:
+    description: STUB. Relationship to another resource. To be defined.
+    class_uri: dcat:Relationship
+  QualityCertificate:
+    description: STUB. Quality certificate. To be defined.
+    class_uri: dqv:QualityCertificate
+  ProvenanceStatement:
+    description: STUB. Statement about lineage. To be defined.
+    class_uri: dct:ProvenanceStatement
+  Activity:
+    description: STUB. Activity that generated an entity. To be defined.
+    class_uri: prov:Activity
+  PeriodOfTime:
+    description: STUB. Period of time with start and/or end. To be defined.
+    class_uri: dct:PeriodOfTime
+  Checksum:
+    description: STUB. Checksum algorithm and value. To be defined.
+    class_uri: spdx:Checksum
+  Identifier:
+    description: STUB. Secondary identifier (adms:Identifier). To be defined.
+    class_uri: adms:Identifier
+  TableGroup:
+    description: STUB. CSVW table group describing variables. To be defined.
+    class_uri: csvw:TableGroup
+
+# ---------------------------------------------------------------------------
+# Slots (each property is defined once; class-specific rules in slot_usage)
+# ---------------------------------------------------------------------------
+slots:
+
+  # ===== Shared by Dataset and Distribution =====
+  title:
+    description: A name given to the resource.
+    slot_uri: dct:title
+    multivalued: true
+  description:
+    description: An account of the resource.
+    slot_uri: dct:description
+    multivalued: true
+  applicable_legislation:
+    description: The legislation that is applicable to this resource.
+    slot_uri: dcatap:applicableLegislation
+    range: uriorcurie
+    multivalued: true
+  conforms_to:
+    description: An established standard to which the described resource conforms.
+    slot_uri: dct:conformsTo
+    range: uriorcurie
+    multivalued: true
+  documentation:
+    description: A page or document about this thing.
+    slot_uri: foaf:page
+    range: uriorcurie
+    multivalued: true
+  language:
+    description: A language of the resource.
+    slot_uri: dct:language
+    range: uriorcurie
+    multivalued: true
+  modification_date:
+    description: Date on which the resource was changed.
+    slot_uri: dct:modified
+    range: datetime
+  release_date:
+    description: Date of formal issuance of the resource.
+    slot_uri: dct:issued
+    range: datetime
+  retention_period:
+    description: A temporal period during which the resource is available for secondary use.
+    slot_uri: healthdcatap:retentionPeriod
+    range: PeriodOfTime
+  status:
+    description: The status of the Asset in the context of a particular workflow process.
+    slot_uri: adms:status
+    range: uriorcurie
+  temporal_resolution:
+    description: Minimum time period resolvable in the dataset.
+    slot_uri: dcat:temporalResolution
+    range: duration
+
+  # ===== Dataset =====
+  access_rights:
+    description: Information about who can access the resource or an indication of its security status.
+    slot_uri: dct:accessRights
+    range: uriorcurie
+    required: true
+  alternative:
+    description: An alternative name for the dataset.
+    slot_uri: dct:alternative
+    multivalued: true
+  analytics:
+    description: An analytics distribution of the dataset.
+    slot_uri: healthdcatap:analytics
+    range: Distribution
+    multivalued: true
+  anatomical_location_covered:
+    description: Anatomical structure (SNOMED CT) covered by the dataset as a whole.
+    slot_uri: hri:anatomicalLocationCovered
+    range: uriorcurie
+    multivalued: true
+  code_values:
+    description: Health classifications and their codes associated with the dataset.
+    slot_uri: healthdcatap:hasCodeValues
+    range: uriorcurie
+    multivalued: true
+  coding_system:
+    description: Coding systems in use (e.g. ICD-10-CM, SNOMED CT).
+    slot_uri: healthdcatap:hasCodingSystem
+    range: uriorcurie
+    multivalued: true
+  contact_point:
+    description: Relevant contact information for the catalogued resource.
+    slot_uri: dcat:contactPoint
+    range: Kind
+    required: true
+  creator:
+    description: An entity responsible for making the resource.
+    slot_uri: dct:creator
+    range: Agent
+    required: true
+    multivalued: true
+  distribution:
+    description: An available Distribution for the Dataset.
+    slot_uri: dcat:distribution
+    range: Distribution
+    multivalued: true
+  domain_of_the_data:
+    description: The data domain(s) present in the Dataset.
+    slot_uri: edam:has_topic
+    range: uriorcurie
+    multivalued: true
+  frequency:
+    description: The frequency with which items are added to the dataset.
+    slot_uri: dct:accrualPeriodicity
+    range: uriorcurie
+  geographical_coverage:
+    description: Spatial characteristics of the resource.
+    slot_uri: dct:spatial
+    range: uriorcurie
+    multivalued: true
+  has_version:
+    description: A more specific, versioned dataset of this dataset.
+    slot_uri: dcat:hasVersion
+    range: Dataset
+    multivalued: true
+  health_condition_of_interest:
+    description: SNOMED CT, ICD-10, ICD-11 or ORPHAcode concept for a condition the dataset concerns.
+    slot_uri: hri:healthConditionOfInterest
+    range: uriorcurie
+    multivalued: true
+  health_theme:
+    description: A category of the Dataset or tag describing the Dataset.
+    slot_uri: healthdcatap:healthTheme
+    range: uriorcurie
+    multivalued: true
+  identifier:
+    description: An unambiguous reference to the resource within a given context.
+    slot_uri: dct:identifier
+    required: true
+  in_series:
+    description: A dataset series of which the dataset is part.
+    slot_uri: dcat:inSeries
+    range: DatasetSeries
+    multivalued: true
+  is_referenced_by:
+    description: A related resource that references, cites, or points to the described resource.
+    slot_uri: dct:isReferencedBy
+    range: uriorcurie
+    multivalued: true
+  keyword:
+    description: A keyword or tag describing the resource.
+    slot_uri: dcat:keyword
+    required: true
+    multivalued: true
+  landing_page:
+    description: A web page that provides access to the Dataset, its Distributions and/or additional information.
+    slot_uri: dcat:landingPage
+    range: uriorcurie
+    multivalued: true
+  legal_basis:
+    description: Legal basis (DPV) for the initial collection and processing of personal data.
+    slot_uri: dpv:hasLegalBasis
+    range: uriorcurie
+    multivalued: true
+  maximum_typical_age:
+    description: Approximate maximum age of the population within the dataset.
+    slot_uri: healthdcatap:maxTypicalAge
+    range: nonnegative_integer
+  minimum_typical_age:
+    description: Approximate minimum age of the population within the dataset.
+    slot_uri: healthdcatap:minTypicalAge
+    range: nonnegative_integer
+  measurement_technique:
+    description: A technique, method or technology used in a Dataset.
+    slot_uri: schema:measurementTechnique
+    range: uriorcurie
+    multivalued: true
+  number_of_records:
+    description: Size of the dataset in terms of the number of records.
+    slot_uri: healthdcatap:numberOfRecords
+    range: nonnegative_integer
+  number_of_unique_individuals:
+    description: Number of records for unique individuals.
+    slot_uri: healthdcatap:numberOfUniqueIndividuals
+    range: nonnegative_integer
+  other_identifier:
+    description: Links a resource to an adms:Identifier.
+    slot_uri: adms:identifier
+    range: Identifier
+    multivalued: true
+  personal_data:
+    description: Types of personal data (DPV) collected in the dataset.
+    slot_uri: dpv:hasPersonalData
+    range: uriorcurie
+    multivalued: true
+  population_coverage:
+    description: Free-text definition of the population within the dataset.
+    slot_uri: healthdcatap:populationCoverage
+    multivalued: true
+  provenance:
+    description: A statement about the lineage of a Dataset.
+    slot_uri: dct:provenance
+    range: ProvenanceStatement
+    multivalued: true
+  publisher:
+    description: An entity responsible for making the resource available.
+    slot_uri: dct:publisher
+    range: Agent
+    required: true
+  purpose:
+    description: Purpose (DPV) associated with the dataset.
+    slot_uri: dpv:hasPurpose
+    range: uriorcurie
+    multivalued: true
+  qualified_attribution:
+    description: Attribution of the dataset to an agent in a given role.
+    slot_uri: prov:qualifiedAttribution
+    range: Attribution
+    multivalued: true
+  qualified_relation:
+    description: Link to a description of a relationship with another resource.
+    slot_uri: dcat:qualifiedRelation
+    range: Relationship
+    multivalued: true
+  quality_annotation:
+    description: Refers to a quality annotation (quality certificate).
+    slot_uri: dqv:hasQualityAnnotation
+    range: QualityCertificate
+    multivalued: true
+  sample:
+    description: A sample distribution of the dataset.
+    slot_uri: adms:sample
+    range: Distribution
+    multivalued: true
+  source:
+    description: A related dataset from which the described dataset is derived.
+    slot_uri: dct:source
+    range: Dataset
+    multivalued: true
+  temporal_coverage:
+    description: Temporal characteristics of the resource.
+    slot_uri: dct:temporal
+    range: PeriodOfTime
+    multivalued: true
+  theme:
+    description: A main category of the resource. A resource can have multiple themes.
+    slot_uri: dcat:theme
+    range: uriorcurie
+    required: true
+    multivalued: true
+  dataset_type:
+    description: The nature or genre of the resource.
+    slot_uri: dct:type
+    range: uriorcurie
+    multivalued: true
+  variables:
+    description: Links the Dataset to a CSVW TableGroup describing its variables.
+    slot_uri: healthdcatap:hasVariables
+    range: TableGroup
+    multivalued: true
+  version:
+    description: The version indicator (name or identifier) of a resource.
+    slot_uri: dcat:version
+  version_notes:
+    description: A description of changes between this version and the previous version.
+    slot_uri: adms:versionNotes
+    multivalued: true
+  was_generated_by:
+    description: The activity that generated the dataset.
+    slot_uri: prov:wasGeneratedBy
+    range: Activity
+    multivalued: true
+
+  # ===== Distribution =====
+  access_service:
+    description: A data service that gives access to the distribution of the dataset.
+    slot_uri: dcat:accessService
+    range: DataService
+  access_url:
+    description: A URL of the resource that gives access to a distribution of the dataset.
+    slot_uri: dcat:accessURL
+    range: uriorcurie
+  availability:
+    description: How long it is planned to keep the Distribution available.
+    slot_uri: dcatap:availability
+    range: uriorcurie
+  byte_size:
+    description: The size of a distribution in bytes.
+    slot_uri: dcat:byteSize
+    range: nonnegative_integer
+  checksum:
+    description: Mechanism to verify that the contents of a file have not changed.
+    slot_uri: spdx:checksum
+    range: Checksum
+  compression_format:
+    description: The compression format of the distribution (IANA media type).
+    slot_uri: dcat:compressFormat
+    range: uriorcurie
+  download_url:
+    description: The URL of the downloadable file in a given format.
+    slot_uri: dcat:downloadURL
+    range: uriorcurie
+  format:
+    description: The file format, physical medium, or dimensions of the resource.
+    slot_uri: dct:format
+    range: uriorcurie
+  license:
+    description: A legal document giving official permission to do something with the resource.
+    slot_uri: dct:license
+    range: uriorcurie
+  media_type:
+    description: The media type of the distribution as defined by IANA.
+    slot_uri: dcat:mediaType
+    range: uriorcurie
+  packaging_format:
+    description: The package format of the distribution (IANA media type).
+    slot_uri: dcat:packageFormat
+    range: uriorcurie
+  rights:
+    description: Information about rights held in and over the resource.
+    slot_uri: dct:rights
+    range: uriorcurie
